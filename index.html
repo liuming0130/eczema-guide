@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <!-- 文档基础设置 -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>湿疹智能助手 - 药膏推荐系统</title>
+    <meta name="description" content="基于湿疹分期理论，智能推荐合适的药膏和护理方案">
+    
+    <!-- 引入CSS文件 -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- 网站图标 -->
+    <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+    
+    <!-- 引入Google字体（可选） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700" rel="stylesheet">
+    
+    <!-- 引入Font Awesome图标（可选） -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 网站头部 -->
+    <header class="site-header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-hand-holding-medical"></i>
+                <h1>湿疹智能助手</h1>
+            </div>
+            <p class="subtitle">根据你的症状，推荐最合适的药膏方案</p>
+        </div>
+    </header>
+
+    <!-- 主要内容区域 -->
+    <main class="main-content">
+        <div class="container">
+            <!-- 症状选择部分 -->
+            <section class="symptom-section">
+                <h2><i class="fas fa-stethoscope"></i> 请选择主要症状</h2>
+                <p class="section-description">根据湿疹的不同阶段，治疗方案也不同</p>
+                
+                <div class="symptom-cards">
+                    <!-- 急性期卡片 -->
+                    <div class="card" id="acute-card">
+                        <div class="card-icon">💦</div>
+                        <h3>急性期</h3>
+                        <ul>
+                            <li>剧烈瘙痒</li>
+                            <li>红斑、水疱</li>
+                            <li>渗液、糜烂</li>
+                        </ul>
+                        <button class="select-btn" onclick="selectSymptom('acute')">
+                            选择此症状
+                        </button>
+                    </div>
+                    
+                    <!-- 亚急性期卡片 -->
+                    <div class="card" id="subacute-card">
+                        <div class="card-icon">🍂</div>
+                        <h3>亚急性期</h3>
+                        <ul>
+                            <li>瘙痒减轻</li>
+                            <li>结痂、鳞屑</li>
+                            <li>少量渗液</li>
+                        </ul>
+                        <button class="select-btn" onclick="selectSymptom('subacute')">
+                            选择此症状
+                        </button>
+                    </div>
+                    
+                    <!-- 慢性期卡片 -->
+                    <div class="card" id="chronic-card">
+                        <div class="card-icon">🐘</div>
+                        <h3>慢性期</h3>
+                        <ul>
+                            <li>皮肤增厚</li>
+                            <li>苔藓样变</li>
+                            <li>干燥、皲裂</li>
+                        </ul>
+                        <button class="select-btn" onclick="selectSymptom('chronic')">
+                            选择此症状
+                        </button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 推荐结果部分（初始隐藏） -->
+            <section class="result-section" id="result-section" style="display: none;">
+                <h2><i class="fas fa-prescription"></i> 推荐方案</h2>
+                <div id="recommendation-content">
+                    <!-- 这里通过JavaScript动态填充 -->
+                </div>
+                <button class="back-btn" onclick="goBack()">
+                    <i class="fas fa-arrow-left"></i> 重新选择症状
+                </button>
+            </section>
+            
+            <!-- 常见问题部分 -->
+            <section class="faq-section">
+                <h2><i class="fas fa-question-circle"></i> 常见问题</h2>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>激素药膏安全吗？能用多久？</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>合理使用激素药膏是安全的。关键在于：</p>
+                        <ul>
+                            <li>选择合适效价的激素（弱效、中效、强效）</li>
+                            <li>控制使用时长（一般不超过2周）</li>
+                            <li>正确减量停药（逐渐减少频率）</li>
+                            <li>不用于面部和皮肤褶皱处（除非医生指导）</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>湿疹期间可以洗澡吗？</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>可以，但要注意：</p>
+                        <ul>
+                            <li>水温不宜过高（32-37°C）</li>
+                            <li>时间5-10分钟，不宜过长</li>
+                            <li>使用温和、无香料的沐浴产品</li>
+                            <li>洗澡后3分钟内涂抹保湿霜</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- 网站底部 -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="disclaimer">
+                <h3><i class="fas fa-exclamation-triangle"></i> 重要声明</h3>
+                <p>本工具仅供参考，不能替代专业医疗建议。如有严重症状或不确定情况，请及时咨询皮肤科医生。</p>
+                <p>用药前请仔细阅读药品说明书，或在医师/药师指导下使用。</p>
+            </div>
+            
+            <div class="footer-info">
+                <p>© 2024 湿疹智能助手 | 开发中版本 v0.1</p>
+                <p class="contact">反馈建议：your-email@example.com</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 引入JavaScript文件 -->
+    <script src="script.js"></script>
+</body>
+</html>
